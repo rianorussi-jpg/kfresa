@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KFRESA | Fresas con crema</title>
+<meta name="claude:search" content="Página de inicio de KFRESA, un negocio que vende fresas con crema. Muestra el menú de vasos y tamaños, cómo pedir y un botón de pedido por WhatsApp. Diseño colorido en rosa, rojo fresa y verde, con fresas cayendo y crema que escurre. Parecida a una landing de postres o menú digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --berry:#E8174B; --berry-d:#B30F37; --pink:#FF8FB1; --blush:#FFE3EB; --cream:#FFF8F3;
+  --leaf:#1E9E4A; --sun:#FFD23F; --ink:#4A0F1F; --bg:#FFF0F4; --card:#FFFFFF;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#3A0A1A;--card:#5A1229;--ink:#FFE9EF;--blush:#6B1A34;--cream:#4A0F1F;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#3A0A1A;--card:#5A1229;--ink:#FFE9EF;--blush:#6B1A34;--cream:#4A0F1F;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Fredoka','Nunito',system-ui,sans-serif;line-height:1.1}
+.btn{display:inline-block;background:var(--sun);color:#4A0F1F;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.15rem;padding:.9rem 1.8rem;border-radius:999px;text-decoration:none;box-shadow:0 6px 0 #D9A400;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #D9A400}
+.btn:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.alt{background:var(--berry);color:#fff;box-shadow:0 6px 0 var(--berry-d)}
+.btn.alt:hover{box-shadow:0 3px 0 var(--berry-d)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;background:linear-gradient(160deg,var(--berry) 0%,#FF4F7B 55%,var(--pink) 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.25rem 6rem;overflow:hidden}
+.drip{position:absolute;top:0;left:0;width:100%;height:110px;fill:var(--cream);z-index:3}
+.drip path{transform-origin:top;animation:pour 1.6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.berries{position:absolute;inset:0;pointer-events:none;z-index:1}
+.berries span{position:absolute;top:-10%;font-size:var(--s,2rem);animation:fall var(--d,9s) linear var(--w,0s) infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(120vh) rotate(360deg)}}
+.hero-inner{position:relative;z-index:2;max-width:760px}
+.logo{font-size:clamp(4.2rem,17vw,9rem);font-weight:700;letter-spacing:.02em;text-shadow:0 6px 0 var(--berry-d),0 12px 24px rgba(0,0,0,.25);display:flex;justify-content:center;align-items:flex-end}
+.logo span{display:inline-block;animation:hop 2.4s ease-in-out infinite}
+.logo span:nth-child(2){animation-delay:.12s}.logo span:nth-child(3){animation-delay:.24s}
+.logo span:nth-child(4){animation-delay:.36s}.logo span:nth-child(5){animation-delay:.48s}.logo span:nth-child(6){animation-delay:.6s}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-18px) rotate(-4deg)}}
+.hero p{font-size:clamp(1.1rem,3.5vw,1.45rem);margin:1.2rem auto 2rem;max-width:30ch}
+.cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 3px #fff}
+.hero .btn.ghost:hover{transform:none;background:rgba(255,255,255,.18)}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:80px;fill:var(--bg);z-index:2}
+
+/* SECCIONES */
+section{padding:4.5rem 1.25rem}
+.wrap{max-width:1000px;margin:auto}
+h2{font-size:clamp(2rem,6vw,3rem);text-align:center;color:var(--berry);margin-bottom:.6rem}
+.sub{text-align:center;max-width:46ch;margin:0 auto 2.5rem}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
+.card{background:var(--card);border-radius:28px;padding:1.6rem 1.3rem;text-align:center;border:3px solid var(--pink);transition:transform .25s}
+.card:hover{transform:rotate(-2deg) scale(1.03)}
+.card:nth-child(2n):hover{transform:rotate(2deg) scale(1.03)}
+.card .em{font-size:3.4rem;display:block;animation:bob 3s ease-in-out infinite}
+.card:nth-child(2) .em{animation-delay:.4s}.card:nth-child(3) .em{animation-delay:.8s}.card:nth-child(4) .em{animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.08)}}
+.card h3{font-size:1.5rem;margin:.4rem 0}
+.card p{font-size:.98rem}
+.price{display:inline-block;margin-top:.8rem;background:var(--berry);color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.3rem;padding:.2rem 1rem;border-radius:999px}
+.card.hot{background:var(--sun);border-color:var(--berry);color:#4A0F1F}
+.card.hot .price{background:var(--berry)}
+.tag{display:inline-block;background:var(--leaf);color:#fff;font-size:.8rem;font-weight:700;padding:.1rem .7rem;border-radius:999px;margin-bottom:.3rem}
+
+.why{background:var(--blush)}
+.why ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.why li{text-align:center;font-weight:700}
+.why li b{display:grid;place-items:center;width:78px;height:78px;margin:0 auto .6rem;border-radius:50%;background:var(--leaf);color:#fff;font-size:2rem}
+.why li:nth-child(2) b{background:var(--berry)}.why li:nth-child(3) b{background:var(--sun)}.why li:nth-child(4) b{background:var(--pink)}
+.why li span{display:block;font-weight:400;font-size:.95rem}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;counter-reset:s}
+.step{background:var(--card);border-radius:24px;padding:1.4rem;position:relative;counter-increment:s}
+.step::before{content:counter(s);position:absolute;top:-16px;left:18px;width:40px;height:40px;border-radius:50%;background:var(--berry);color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;display:grid;place-items:center}
+.step h3{margin:.4rem 0 .3rem;font-size:1.25rem}
+
+.final{background:linear-gradient(160deg,var(--leaf),#0F7A36);color:#fff;text-align:center}
+.final h2{color:#fff}
+.final p{margin:0 auto 2rem;max-width:40ch}
+footer{background:var(--ink);color:#FFE3EB;text-align:center;padding:2rem 1rem calc(2rem + env(safe-area-inset-bottom,0px));font-size:.95rem}
+footer strong{font-family:'Fredoka',sans-serif;font-size:1.3rem;color:var(--pink)}
+.wa{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:max(1rem,env(safe-area-inset-bottom,0px));z-index:20;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);text-decoration:none;font-size:1.9rem;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.7)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+button.card{font:inherit;color:inherit;cursor:pointer;width:100%}
+.cartbtn{background:var(--berry);border:0;cursor:pointer;font-size:1.8rem;animation:none}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--sun);color:#4A0F1F;font:700 .8rem 'Fredoka',sans-serif;min-width:24px;height:24px;border-radius:12px;place-items:center}
+.ov{position:fixed;inset:0;background:rgba(74,15,31,.65);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.ov.on{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:1.5rem 1.3rem calc(1.5rem + env(safe-area-inset-bottom,0px));animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media (min-width:600px){.ov{align-items:center}.sheet{border-radius:28px}}
+.sheet h3{font-size:1.7rem;color:var(--berry)}
+.sheet h4{font-family:'Fredoka',sans-serif;margin:1.1rem 0 .5rem;font-size:1.1rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:block;padding:.5rem 1rem;border-radius:999px;border:2px solid var(--pink);font-weight:700;cursor:pointer}
+.opt input:checked+span{background:var(--berry);color:#fff;border-color:var(--berry)}
+.opt input:focus-visible+span{outline:3px solid var(--sun)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.2rem;font-size:1.3rem}
+.qty{display:flex;align-items:center;gap:.8rem;font-weight:700}
+.x{width:38px;height:38px;border-radius:50%;border:0;background:var(--blush);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.close{float:right}
+.sheet .btn{border:0;cursor:pointer;width:100%;margin-top:1.2rem;text-align:center;font-size:1.15rem}
+.ci{display:flex;justify-content:space-between;gap:.8rem;padding:.8rem 0;border-bottom:2px dashed var(--pink)}
+.ci small{display:block;opacity:.85}
+.ci>div:last-child{text-align:right}
+.tot{display:flex;justify-content:space-between;font:700 1.5rem 'Fredoka',sans-serif;margin-top:1rem}
+.inp{width:100%;margin-top:1rem;padding:.8rem 1rem;border-radius:16px;border:2px solid var(--pink);background:var(--bg);color:var(--ink);font:inherit}
+.ts{position:fixed;left:50%;bottom:6rem;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:.7rem 1.3rem;border-radius:999px;font-weight:700;z-index:60;pointer-events:none;transition:.3s}
+.ts.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.berries{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="drip" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V30C1170 30 1170 90 1140 90S1110 30 1080 30 1050 60 1020 60 990 30 960 30 930 100 900 100 870 30 840 30 810 70 780 70 750 30 720 30 690 85 660 85 630 30 600 30 570 60 540 60 510 30 480 30 450 95 420 95 390 30 360 30 330 70 300 70 270 30 240 30 210 90 180 90 150 30 120 30 90 65 60 65 30 30 0 30Z"/>
+  </svg>
+  <div class="berries" id="berries" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1 class="logo" aria-label="KFRESA"><span>K</span><span>F</span><span>R</span><span>E</span><span>S</span><span>A</span></h1>
+    <p>Fresas frescas, crema espesa y mucho antojo en cada vaso 🍓</p>
+    <div class="cta-row">
+      <a class="btn" href="#menu">Armar mi pedido</a>
+      <a class="btn ghost" href="#pedir">Cómo pedir</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C150 80 300 0 450 30S750 80 900 40 1100 10 1200 40V80H0Z"/></svg>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <h2>Nuestro menú</h2>
+    <p class="sub">Toca tu favorita, elige tamaño y toppings, y arma tu carrito.</p>
+    <div class="menu">
+      <button class="card" data-p="crema"><span class="em">🍓</span><h3>Fresas con crema</h3><p>Las de siempre: fresas frescas y crema casera.</p><span class="price">Desde $55</span></button>
+      <button class="card hot" data-p="choco"><span class="tag">El favorito</span><span class="em">🍫</span><h3>Fresas con crema y chocolate</h3><p>Con chocolate que se derrite encima.</p><span class="price">Desde $65</span></button>
+      <button class="card" data-p="dubai"><span class="em">✨</span><h3>Fresas Dubai</h3><p>Chocolate, crema de pistache y kataifi crujiente.</p><span class="price">Desde $89</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Por qué KFRESA</h2>
+    <p class="sub">Un postre sencillo, hecho con cuidado.</p>
+    <ul>
+      <li><b>🌿</b>Fresas frescas<span>Seleccionadas cada día.</span></li>
+      <li><b>🥛</b>Crema casera<span>Suave, espesa y dulce justo.</span></li>
+      <li><b>⚡</b>Listo al momento<span>Lo preparamos cuando pides.</span></li>
+      <li><b>💖</b>Hecho con cariño<span>Cada vaso se arma a mano.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pedir">
+  <div class="wrap">
+    <h2>Pedir es facilísimo</h2>
+    <p class="sub">Tres pasos y tus fresas están en camino.</p>
+    <div class="steps">
+      <div class="step"><h3>Elige tu vaso</h3><p>Chico, mediano o grande, con o sin topping.</p></div>
+      <div class="step"><h3>Escríbenos</h3><p>Mándanos tu pedido por WhatsApp.</p></div>
+      <div class="step"><h3>Disfruta</h3><p>Recoge o recíbelo fresquecito.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>¿Se te antojaron?</h2>
+    <p>Pide hoy tus fresas con crema y endulza el día.</p>
+    <a class="btn" href="#menu">Hacer mi pedido</a>
+  </div>
+</section>
+
+<footer>
+  <strong>KFRESA</strong><br>
+  Fresas con crema · Hechas al momento<br>
+  © <span id="y"></span> KFRESA. Todos los derechos reservados.
+</footer>
+
+<button class="wa cartbtn" id="cartBtn" aria-label="Ver carrito">🛒<span class="badge" id="bd" style="display:none">0</span></button>
+<div class="ov" id="pm"></div>
+<div class="ov" id="cm"></div>
+<div class="ts" id="ts" role="status">Agregado al carrito 🍓</div>
+
+<script>
+(function(){
+  var box=document.getElementById('berries'),e=['🍓','🍓','🍓','🍒','🌸'];
+  for(var i=0;i<22;i++){
+    var s=document.createElement('span');
+    s.textContent=e[i%e.length];
+    s.style.left=(Math.random()*96)+'%';
+    s.style.setProperty('--s',(1.2+Math.random()*2.2)+'rem');
+    s.style.setProperty('--d',(7+Math.random()*8)+'s');
+    s.style.setProperty('--w','-'+(Math.random()*12)+'s');
+    box.appendChild(s);
+  }
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+var WA='520000000000',NL=String.fromCharCode(10);
+var PR={crema:{n:'Fresas con crema',e:'🍓',p:55,d:'Fresas frescas con crema casera.'},choco:{n:'Fresas con crema y chocolate',e:'🍫',p:65,d:'Fresas con crema y chocolate encima.'},dubai:{n:'Fresas Dubai',e:'✨',p:89,d:'Chocolate, crema de pistache y kataifi crujiente.'}};
+var SZ=[['Chico',0],['Mediano',20],['Grande',40]],TP=['Chocolate','Granola','Nuez','Galleta','Lechera','Coco'];
+var cart=[],cur=null,tm;
+function $(i){return document.getElementById(i)}
+function pr(i){return (PR[i.id].p+SZ[i.s][1]+i.t.length*10)*i.q}
+function tl(i){return i.t.map(function(x){return TP[x]}).join(', ')}
+function show(i){$(i).classList.add('on')}
+function hide(i){$(i).classList.remove('on')}
+function badge(){var n=cart.reduce(function(a,i){return a+i.q},0),b=$('bd');b.textContent=n;b.style.display=n?'grid':'none'}
+function rd(){var s=document.querySelector('#pm input[name=sz]:checked');cur.s=s?+s.value:0;cur.t=[].slice.call(document.querySelectorAll('#pm input[type=checkbox]:checked')).map(function(c){return +c.value});$('qn').textContent=cur.q;$('pt').textContent='$'+pr(cur)}
+function openP(id){var p=PR[id];cur={id:id,s:0,t:[],q:1};
+$('pm').innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="'+p.n+'"><button class="x close" data-close aria-label="Cerrar">×</button><h3>'+p.e+' '+p.n+'</h3><p>'+p.d+'</p><h4>Elige el tamaño</h4><div class="opts">'+SZ.map(function(z,i){return '<label class="opt"><input type="radio" name="sz" value="'+i+'"'+(i?'':' checked')+'><span>'+z[0]+(z[1]?' +$'+z[1]:'')+'</span></label>'}).join('')+'</div><h4>Toppings (+$10 cada uno)</h4><div class="opts">'+TP.map(function(t,i){return '<label class="opt"><input type="checkbox" value="'+i+'"><span>'+t+'</span></label>'}).join('')+'</div><div class="row"><div class="qty"><button class="x" id="qm" aria-label="Menos">−</button><span id="qn">1</span><button class="x" id="qp" aria-label="Más">+</button></div><strong id="pt"></strong></div><button class="btn alt" id="add">Agregar al carrito</button></div>';
+show('pm');rd()}
+function wl(){var t=0,m='Hola KFRESA, quiero hacer este pedido:'+NL+NL+cart.map(function(i,k){t+=pr(i);return (k+1)+'. '+i.q+' x '+PR[i.id].n+' ('+SZ[i.s][0]+')'+(i.t.length?' con '+tl(i):'')+' - $'+pr(i)}).join(NL)+NL+NL+'Total: $'+t,n=$('nm');if(n&&n.value.trim())m+=NL+'Nombre: '+n.value.trim();return 'https://wa.me/'+WA+'?text='+encodeURIComponent(m)}
+function openC(){var t=0,h='<div class="sheet" role="dialog" aria-modal="true" aria-label="Tu carrito"><button class="x close" data-close aria-label="Cerrar">×</button><h3>Tu carrito 🛒</h3>';
+if(!cart.length){h+='<p>Tu carrito está vacío. Elige tus fresas del menú.</p><button class="btn alt" data-close>Ver menú</button>'}
+else{cart.forEach(function(i,k){t+=pr(i);h+='<div class="ci"><div><b>'+i.q+' × '+PR[i.id].n+'</b><small>'+SZ[i.s][0]+(i.t.length?' · '+tl(i):'')+'</small></div><div><b>$'+pr(i)+'</b><br><button class="x" data-rm="'+k+'" aria-label="Quitar">🗑</button></div></div>'});
+h+='<div class="tot"><span>Total</span><span>$'+t+'</span></div><input id="nm" class="inp" placeholder="Tu nombre (opcional)" autocomplete="name"><a class="btn alt" id="wa" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a><button class="btn" data-close>Seguir pidiendo</button>'}
+$('cm').innerHTML=h+'</div>';show('cm');if(cart.length)$('wa').href=wl()}
+document.addEventListener('click',function(e){var t=e.target,c=t.closest('.card[data-p]');
+if(c){openP(c.dataset.p);return}
+if(t.closest('#cartBtn')){openC();return}
+if(t.closest('[data-close]')||t.classList.contains('ov')){hide('pm');hide('cm');return}
+var r=t.closest('[data-rm]');if(r){cart.splice(+r.dataset.rm,1);badge();openC();return}
+if(t.id==='qm'){if(cur.q>1)cur.q--;rd();return}
+if(t.id==='qp'){cur.q++;rd();return}
+if(t.id==='add'){cart.push(cur);cur=null;hide('pm');badge();var s=$('ts');s.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){s.classList.remove('on')},1800)}});
+document.addEventListener('change',function(e){if(cur&&e.target.closest('#pm'))rd()});
+document.addEventListener('input',function(e){if(e.target.id==='nm')$('wa').href=wl()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){hide('pm');hide('cm')}});
+badge();
+})();
+</script>
+</body>
+</html>
